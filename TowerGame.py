@@ -1,90 +1,117 @@
+class Game:
+    baseHealth = 10
+    turn = 0
+
+    lane = [[0] * 2 for _ in range(5)]
+
+    @staticmethod
+    def runGame():
+        print("Before Run lane =", Game.lane)
+        Tower.attackByTower()
+        Enemy.moveEnemy()
+        Game.checkBaseHealth()
+        print("Current turn =", Game.turn)
+        Game.turn += 1
+        print("After Run lane =", Game.lane)
+
+    @staticmethod
+    def status():
+        print("RUNNING")
+        print(Game.turn)
+        print(Game.baseHealth)
+
+        print(Game.lane)
 
 
-baseHealth=10
-turn=0
+class Tower:
+    t_count=1
+    towers=[]
 
-lane=[[0]*2 for _ in range(5)]
+    @staticmethod
+    def addTower(towIndex):
 
-# ek index[0] tower index[1] goblin
-#eg lane [[1,0],[1,1]]
-def addTower(towIndex):
-    global lane
-    if(lane[towIndex][0]==0):
-        lane[towIndex][0]=1
-    else:
-        print("Tower already full")
+        if (Game.lane[towIndex][0] == 0):
+            t_id = "T" + str(Tower.t_count)
+            Tower.towers.append(t_id)
+            Game.lane[towIndex][0] = 1
+            # print(Added T1 tower on lane1 at position 2.)
+            print("Added",t_id,"tower on lane1 at position",towIndex)
+            Tower.t_count+=1
+        else:
+            print("Tower already full")
 
-    print(lane)
+        print(Game.lane)
 
-def addEnemy():
-    global lane
-    lane[0][1]=lane[0][1]+1
+    @staticmethod
+    def attackByTower():
 
-
-    print(lane)
-
-
-def attackByTower():
-    global lane
-
-    for index in range(5):
-        if(lane[index][0]==1):
-            if(lane[index-1][1]>0):
-                lane[index-1][1]-=1
-                continue
-            elif(lane[index][1]>0):
-                lane[index][1]-=1
-                continue
-            elif(lane[index+1][1]>0):
-                lane[index+1][1]-=1
-                continue
-
-def moveEnemy():
-    global lane
-
-    incoming_value=0
-    for index in range(5):
-        backup=lane[index][1]
-        lane[index][1]=incoming_value
-        incoming_value=backup
+        for index in range(5):
+            if (Game.lane[index][0] == 1):
+                if (index<=3 and Game.lane[index + 1][1] > 0):
+                    Game.lane[index + 1][1] -= 1
+                    continue
+                elif (Game.lane[index][1] > 0):
+                    Game.lane[index][1] -= 1
+                    continue
+                elif (Game.lane[index - 1][1] > 0):
+                    Game.lane[index - 1][1] -= 1
+                    continue
 
 
+class Enemy:
+    e_count = 1
+    enemies = []
 
-def runGame():
-    global turn
-    global lane
-    print("Before Run lane =", lane)
-    attackByTower()
-    moveEnemy()
-    print("Current turn =",turn)
-    turn+=1
-    print("After Run lane =",lane)
+    @staticmethod
+    def addEnemy():
+        e_id = "E" + str(Enemy.e_count)
+        Enemy.enemies.append(e_id)
+        Game.lane[0][1]= Game.lane[0][1] + 1
 
-def status():
-    global lane
-    print(lane)
-    print("Current turn =",turn)
-    print("Health =",baseHealth)
+        print("Spawned",e_id,"goblin on lane1 at position 0")
+        print(Game.lane)
+        Enemy.e_count+=1
 
-while(True):
+    @staticmethod
+    def moveEnemy():
 
-    print("1. Add Tower\n2.Spawn Enemy\n3.Run Game\n4.Status\n5.History\n6.Quit")
+        incoming_value = 0
+        for index in range(5):
+            backup = Game.lane[index][1]
+            Game.lane[index][1] = incoming_value
+            incoming_value = backup
 
-    cmdd=int(input("Enter your command: "))
 
-    match cmdd:
 
-        case 1:
-            towIndex=int(input("Enter tower index: "))
-            addTower(towIndex)
-        case 2:
-            addEnemy()
 
-        case 3:
-            runGame()
+def main():
+    while (True):
 
-        case 4:
-            status()
-        case _:
-            print("Invalid command")
+        # print("1. Add Tower\n2.Spawn Enemy\n3.Run Game\n4.Status\n5.History\n6.Quit")
 
+        cmdd = input("Enter your command: ")
+
+        match cmdd:
+
+
+            # case text if text.startswith("ADD_TOWER lane1") :
+            case text if text.startswith("a"):
+                towIndex = cmdd[-1]
+                Tower.addTower(int(towIndex))
+
+            # case "SPAWN lane1 goblin":
+            case "s":
+                Enemy.addEnemy()
+
+            # case "RUN_TURN":
+            case "r":
+                Game.runGame()
+
+            case "status":
+                Game.status()
+            case _:
+                print("Invalid command")
+
+
+if __name__ == '__main__':
+    main()
