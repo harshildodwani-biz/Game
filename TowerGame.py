@@ -1,20 +1,24 @@
 
 
-
-lane=[[] for _ in range(5)]
+base
+lane=[[0]*2 for _ in range(5)]
 
 # ek index[0] tower index[1] goblin
 #eg lane [[1,0],[1,1]]
 def addTower(towIndex):
     global lane
-    lane[towIndex].insert(0,1)
+    if(lane[towIndex][0]==0):
+        lane[towIndex][0]=1
+    else:
+        print("Tower already full")
+
     print(lane)
 
 def addEnemy():
     global lane
-    if(lane[0][0]==1):
-        lane[0][0]=lane[0][0]+1
-    lane[0].insert(1,1)
+    lane[0][1]=lane[0][1]+1
+
+
     print(lane)
 
 
@@ -32,6 +36,9 @@ while(True):
             addTower(towIndex)
         case 2:
             addEnemy()
+
+        case 3:
+            runGame()
         case _:
             print("Invalid command")
 
