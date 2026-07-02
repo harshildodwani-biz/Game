@@ -1,6 +1,8 @@
 
 
-base
+baseHealth=10
+turn=0
+
 lane=[[0]*2 for _ in range(5)]
 
 # ek index[0] tower index[1] goblin
@@ -22,6 +24,47 @@ def addEnemy():
     print(lane)
 
 
+def attackByTower():
+    global lane
+
+    for index in range(5):
+        if(lane[index][0]==1):
+            if(lane[index-1][1]>0):
+                lane[index-1][1]-=1
+                continue
+            elif(lane[index][1]>0):
+                lane[index][1]-=1
+                continue
+            elif(lane[index+1][1]>0):
+                lane[index+1][1]-=1
+                continue
+
+def moveEnemy():
+    global lane
+
+    incoming_value=0
+    for index in range(5):
+        backup=lane[index][1]
+        lane[index][1]=incoming_value
+        incoming_value=backup
+
+
+
+def runGame():
+    global turn
+    global lane
+    print("Before Run lane =", lane)
+    attackByTower()
+    moveEnemy()
+    print("Current turn =",turn)
+    turn+=1
+    print("After Run lane =",lane)
+
+def status():
+    global lane
+    print(lane)
+    print("Current turn =",turn)
+    print("Health =",baseHealth)
 
 while(True):
 
@@ -39,6 +82,9 @@ while(True):
 
         case 3:
             runGame()
+
+        case 4:
+            status()
         case _:
             print("Invalid command")
 
