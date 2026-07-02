@@ -2,14 +2,17 @@ class Game:
     baseHealth = 10
     turn = 0
 
-    lane = [[0] * 2 for _ in range(5)]
+    lane = [[0] * 2 for _ in range(6)]
+
+
+
 
     @staticmethod
     def runGame():
         print("Before Run lane =", Game.lane)
         Tower.attackByTower()
         Enemy.moveEnemy()
-        Game.checkBaseHealth()
+        # Game.checkBaseHealth()
         print("Current turn =", Game.turn)
         Game.turn += 1
         print("After Run lane =", Game.lane)
@@ -17,10 +20,10 @@ class Game:
     @staticmethod
     def status():
         print("RUNNING")
-        print(Game.turn)
-        print(Game.baseHealth)
+        print("TURN",Game.turn)
+        print("HEALTH",Game.baseHealth)
 
-        print(Game.lane)
+        print("LANE",Game.lane)
 
 
 class Tower:
@@ -66,7 +69,7 @@ class Enemy:
     def addEnemy():
         e_id = "E" + str(Enemy.e_count)
         Enemy.enemies.append(e_id)
-        Game.lane[0][1]= Game.lane[0][1] + 1
+        Game.lane[0][1]= Game.lane[0][1] + (1*3)
 
         print("Spawned",e_id,"goblin on lane1 at position 0")
         print(Game.lane)
@@ -80,6 +83,7 @@ class Enemy:
             backup = Game.lane[index][1]
             Game.lane[index][1] = incoming_value
             incoming_value = backup
+        Game.baseHealth=Game.baseHealth - Game.lane[index][1]
 
 
 
